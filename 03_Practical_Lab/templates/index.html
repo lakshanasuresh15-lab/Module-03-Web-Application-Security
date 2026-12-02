@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 03 Local Security Lab</title>
+</head>
+<body>
+  <main>
+    <h1>Web Application Security – Local Lab</h1>
+    <p>This sample runs only on your own computer and stores dummy notes.</p>
+    {% if message %}<p role="status">{{ message }}</p>{% endif %}
+    <form method="post">
+      <label for="title">New note</label>
+      <input id="title" name="title" maxlength="100" required>
+      <button type="submit">Add note</button>
+    </form>
+    <h2>Saved notes</h2>
+    <ul>
+      {% for note in notes %}
+        <li>{{ note.title }}</li>
+      {% else %}
+        <li>No notes yet.</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
